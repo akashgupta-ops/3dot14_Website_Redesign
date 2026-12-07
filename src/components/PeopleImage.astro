@@ -28,12 +28,12 @@ const anyVideo = variants.some(v => v.mp4);
   <figure class:list={['people', cls]} data-people>
     {variants.map(v => (
       v.mp4 ? (
-        <video data-theme-img={themed ? v.mode : undefined} muted loop playsinline preload="none" poster={v.still ? url(v.still) : undefined} aria-label={alt} width="1536" height="1024">
+        <video data-theme-img={themed ? v.mode : undefined} muted loop playsinline preload="none" poster={v.still ? url(v.still) : undefined} aria-label={alt} width="1536" height="864">
           {v.webm && <source src={url(v.webm)} type="video/webm" />}
           <source src={url(v.mp4)} type="video/mp4" />
         </video>
       ) : (
-        <img data-theme-img={themed ? v.mode : undefined} src={url(v.still!)} alt={alt} width="1536" height="1024" loading={eager && v.mode === 'day' ? 'eager' : 'lazy'} decoding="async" />
+        <img data-theme-img={themed ? v.mode : undefined} src={url(v.still!)} alt={alt} width="1536" height="864" loading={eager && v.mode === 'day' ? 'eager' : 'lazy'} decoding="async" />
       )
     ))}
     {anyVideo && <button class="vp" type="button" aria-pressed="false" data-vp>Pause</button>}
@@ -42,7 +42,7 @@ const anyVideo = variants.some(v => v.mp4);
 )}
 <style>
   .people { margin: 0; position: relative; }
-  .people img, .people video { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); background: var(--panel); }
+  .people img, .people video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-md); background: var(--panel); }
   .vp { position: absolute; right: 10px; bottom: 10px; font: 600 var(--t-xs)/1 var(--font); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; min-height: 32px; cursor: pointer; }
   figcaption { margin-top: 8px; font-size: var(--t-xs); color: var(--ink-3); }
 </style>
