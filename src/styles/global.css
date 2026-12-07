@@ -7,12 +7,12 @@
 @import '@fontsource/noto-naskh-arabic/600.css';
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --font: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
   --font-ar: 'Noto Naskh Arabic', var(--font);
 
-  /* colour: light-dark(day, night). Theme follows the OS unless the visitor
-     picks one with the header toggle (stored as data-theme on <html>). */
+  /* colour: light-dark(day, night). The site opens in day mode; the visitor
+     picks dark with the header toggle (data-scheme on <html>; day is the default). */
   --bg: light-dark(#ffffff, #0b1220);
   --bg-2: light-dark(#f5f8fd, #0f1829);
   --surface: light-dark(#ffffff, #111c30);
@@ -53,8 +53,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark] { color-scheme: dark; }
+:root[data-scheme=dark] { color-scheme: dark; }
 html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.6 var(--font); font-optical-sizing: auto; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 :lang(ar), [dir=rtl] { font-family: var(--font-ar); }
@@ -142,6 +141,5 @@ tr:last-child td { border-bottom: 0; }
 
 /* theme-aware images: <img data-theme-img="day|night"> pairs */
 img[data-theme-img=night], video[data-theme-img=night] { display: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) [data-theme-img=day] { display: none; } :root:not([data-theme=light]) [data-theme-img=night] { display: block; } }
-:root[data-theme=dark] [data-theme-img=day] { display: none; }
-:root[data-theme=dark] [data-theme-img=night] { display: block; }
+:root[data-scheme=dark] [data-theme-img=day] { display: none; }
+:root[data-scheme=dark] [data-theme-img=night] { display: block; }

@@ -62,7 +62,6 @@ const anyVideo = variants.some(v => v.mp4);
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; sync(); }).observe(fig);
     document.addEventListener('visibilitychange', sync);
     addEventListener('themechange', sync);
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
     RM.addEventListener('change', () => { paused = RM.matches; sync(); });
   });
 </script>

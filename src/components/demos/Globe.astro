@@ -37,7 +37,7 @@
   const ll = (la: number, lo: number): V => { la *= Math.PI / 180; lo *= Math.PI / 180; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]; };
   const M = MARKETS.map(([n, a, b]) => ({ n, v: ll(a, b), lit: 0 }));
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isDark = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); };
+  const isDark = () => document.documentElement.dataset.scheme === 'dark';
 
   document.querySelectorAll<HTMLElement>('[data-globe]').forEach(async (root) => {
     const cv = root.querySelector('canvas')!;
@@ -126,7 +126,6 @@
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(root);
     document.addEventListener('visibilitychange', run);
     addEventListener('themechange', () => draw());
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw());
     pauseBtn.setAttribute('aria-pressed', String(paused));
     pauseBtn.textContent = paused ? 'Play animation' : 'Pause animation';
     pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.setAttribute('aria-pressed', String(paused)); pauseBtn.textContent = paused ? 'Play animation' : 'Pause animation'; run(); });

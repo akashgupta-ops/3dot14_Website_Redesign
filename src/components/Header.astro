@@ -97,8 +97,7 @@ const isActive = (key: string) => nav.find(g => g.key === key)?.columns.some(c =
   .cta { min-height: 44px; padding: 10px 18px; font-size: var(--t-sm); }
   .theme { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
   .theme .moon { display: none; }
-  :global(:root[data-theme=dark]) .theme .sun { display: none; } :global(:root[data-theme=dark]) .theme .moon { display: block; }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme=light])) .theme .sun { display: none; } :global(:root:not([data-theme=light])) .theme .moon { display: block; } }
+  :global(:root[data-scheme=dark]) .theme .sun { display: none; } :global(:root[data-scheme=dark]) .theme .moon { display: block; }
   .burger { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); align-items: center; justify-content: center; cursor: pointer; }
   @media (max-width: 1040px) { .desk, .login { display: none; } .burger { display: inline-flex; } }
   @media (max-width: 460px) { .cta { display: none; } }
@@ -153,14 +152,14 @@ const isActive = (key: string) => nav.find(g => g.key === key)?.columns.some(c =
   document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.item')) close(); });
 
   const root = document.documentElement;
-  const sysDark = matchMedia('(prefers-color-scheme: dark)');
-  const current = () => root.dataset.theme || (sysDark.matches ? 'dark' : 'light');
+  const current = () => (root.dataset.scheme === 'dark' ? 'dark' : 'light');
   const tbtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
   const label = () => tbtn.setAttribute('aria-label', current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  label(); sysDark.addEventListener('change', label);
+  label();
   tbtn.addEventListener('click', () => {
     const next = current() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
+    if (next === 'dark') root.dataset.scheme = 'dark'; else delete root.dataset.scheme;
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#0b1220' : '#ffffff');
     try { localStorage.setItem('td14_theme', next); } catch {}
     label(); dispatchEvent(new Event('themechange'));
   });

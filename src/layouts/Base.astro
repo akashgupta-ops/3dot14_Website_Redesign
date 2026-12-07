@@ -28,9 +28,8 @@ const org = {
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex" />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
-  <script is:inline>try{var t=localStorage.getItem('td14_theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <meta name="theme-color" content="#ffffff" />
+  <script is:inline>try{if(localStorage.getItem('td14_theme')=='dark')document.documentElement.dataset.scheme='dark';}catch(e){}</script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="3dot14" />
   <meta property="og:title" content={fullTitle} />
