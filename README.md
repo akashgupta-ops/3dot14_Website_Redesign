@@ -1,8 +1,10 @@
 # 3dot14 website
 
-Three self-contained pages. Open `index.html` in any modern browser; no build step.
+Five self-contained pages. Open `index.html` in any modern browser; no build step.
 - `index.html`: home page
 - `advertisers.html`: Programmatic > Advertisers
+- `ctv.html`: Solutions > CTV
+- `case-gojek.html`: Gojek case study
 - `retargeting.html`: Solutions > Retargeting
 
 The pages link to each other through the header menu. Fonts load from Google Fonts;
