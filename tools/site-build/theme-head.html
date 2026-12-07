@@ -63,6 +63,18 @@ body{background:transparent!important}
 .segr{border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 .segr button{border-radius:0}
 .card .cv canvas{position:absolute}
+
+/* ---- pointer: dot + ring (mouse/trackpad only; text fields keep the text cursor) ---- */
+@media (pointer:fine){
+ html.go-cur, html.go-cur *{cursor:none!important}
+ html.go-cur input, html.go-cur textarea, html.go-cur select, html.go-cur [contenteditable]{cursor:text!important}
+}
+.go-cd,.go-cr{position:fixed;left:0;top:0;pointer-events:none;z-index:100000;opacity:0;transition:opacity .25s}
+html.go-cur-on .go-cd,html.go-cur-on .go-cr{opacity:1}
+.go-cd{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#F26B1D;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.go-cr{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid #0B1220;box-shadow:0 0 0 1px rgba(255,255,255,.65),inset 0 0 0 1px rgba(255,255,255,.45);transition:opacity .25s,width .25s,height .25s,margin .25s,border-color .25s,background .25s,scale .15s}
+html.go-cur-hov .go-cr{width:56px;height:56px;margin:-28px 0 0 -28px;border-color:#F26B1D;background:rgba(242,107,29,.08)}
+html.go-cur-down .go-cr{scale:.82}
 </style>
 <script id="go-nodes">
 /* N2 canvas nodes: white fill, ink outline, orange "ports" on both sides when selected.

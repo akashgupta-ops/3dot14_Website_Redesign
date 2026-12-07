@@ -19,4 +19,28 @@
   }
 })();
 </script>
+<script id="go-cursor">
+/* Dot + ring pointer. Off on touch devices; the ring stops trailing for reduced-motion users. */
+(() => {
+  if (!matchMedia('(pointer:fine)').matches) return;
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const d = document.createElement('div'), r = document.createElement('div'); d.className = 'go-cd'; r.className = 'go-cr';
+  d.setAttribute('aria-hidden','true'); r.setAttribute('aria-hidden','true'); document.body.append(d, r); root.classList.add('go-cur');
+  let mx = -100, my = -100, rx = mx, ry = my, run = false;
+  const hot = t => t && t.closest && (t.closest('a,button,summary,label,select,[role=button],[role=radio],[role=tab],[data-lead],.sig,.wst') || (t.tagName === 'CANVAS' && t.style.cursor === 'pointer'));
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY; root.classList.add('go-cur-on'); root.classList.toggle('go-cur-hov', !!hot(e.target));
+    if (!run){ run = true; requestAnimationFrame(tick); }
+  }, {passive:true});
+  document.addEventListener('mouseleave', () => root.classList.remove('go-cur-on'));
+  addEventListener('pointerdown', () => root.classList.add('go-cur-down'));
+  addEventListener('pointerup', () => root.classList.remove('go-cur-down'));
+  function tick(){
+    const k = RM ? 1 : .18; rx += (mx-rx)*k; ry += (my-ry)*k;
+    d.style.transform = `translate3d(${mx}px,${my}px,0)`; r.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    if (Math.abs(mx-rx) + Math.abs(my-ry) > .3) requestAnimationFrame(tick); else run = false;
+  }
+})();
+</script>
 <!-- glass-orbit aura: end -->
