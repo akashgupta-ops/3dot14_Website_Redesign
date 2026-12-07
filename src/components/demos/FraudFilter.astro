@@ -1,0 +1,117 @@
+---
+// Exchanges → Radian → fraud filter → high-value users. The switch shows what
+// gets through with the filter off. Illustration with fixed example ratios.
+const L = 10, Rn = 7;
+const ly = (i: number) => 30 + i * (340 / (L - 1));
+const ry = (i: number) => 60 + i * (280 / (Rn - 1));
+---
+<figure class="ff" data-ff>
+  <svg viewBox="0 0 760 400" role="img" aria-labelledby="ff-t">
+    <title id="ff-t">Bid requests from many exchanges pass through Radian's fraud filter; only clean, high-value users go on to the advertiser.</title>
+    <g class="wires">
+      {Array.from({ length: L }, (_, i) => <path id={`ffl${i}`} d={`M20 ${ly(i)} C 160 ${ly(i)}, 190 200, 300 200`} />)}
+      <path id="ffmid" d="M338 200 H 452" class="dash" />
+      {Array.from({ length: Rn }, (_, i) => <path id={`ffr${i}`} d={`M490 200 C 590 200, 620 ${ry(i)}, 740 ${ry(i)}`} class="out" />)}
+      <path id="ffdrop" d="M470 222 C 470 280, 470 320, 470 370" class="drop" />
+    </g>
+    {Array.from({ length: L }, (_, i) => <circle cx="20" cy={ly(i)} r="4" class="src" />)}
+    {Array.from({ length: Rn }, (_, i) => <circle cx="740" cy={ry(i)} r="5" class="dst" />)}
+    <circle cx="300" cy="200" r="38" class="node" />
+    <text x="300" y="205" text-anchor="middle" class="nl">Radian</text>
+    <rect x="452" y="176" width="38" height="48" rx="8" class="filter" />
+    <path d="M462 190h18M465 200h12M468 210h6" class="fi" />
+    <text x="20" y="392" class="lab">40+ exchanges</text>
+    <text x="471" y="392" text-anchor="middle" class="lab">blocked</text>
+    <text x="740" y="30" text-anchor="end" class="lab">high-value users</text>
+    <g class="dots"></g>
+  </svg>
+  <div class="ctrl">
+    <button type="button" class="sw" role="switch" aria-checked="true" data-sw><span class="knob"></span><span class="txt">Fraud filter on</span></button>
+    <dl>
+      <div><dt>Requests in</dt><dd class="num" data-in>0</dd></div>
+      <div><dt>Blocked</dt><dd class="num" data-bl>0</dd></div>
+      <div><dt>Bad traffic bought</dt><dd class="num" data-bad>0</dd></div>
+    </dl>
+  </div>
+  <figcaption class="note">Illustration with example ratios, not live data. Radian checks each request for signs like spoofed SDKs, data-centre IPs and click injection before it bids.</figcaption>
+</figure>
+
+<style>
+  .ff { margin: 0; display: grid; gap: var(--s-4); }
+  svg { width: 100%; height: auto; }
+  .wires path { fill: none; stroke: rgba(11,18,32,.28); stroke-width: 1; }
+  .wires .out { stroke: rgba(194,80,15,.45); }
+  .wires .dash { stroke-dasharray: 5 5; stroke: rgba(11,18,32,.5); }
+  .wires .drop { stroke-dasharray: 3 4; stroke: rgba(94,107,132,.5); }
+  .src { fill: var(--ink); } .dst { fill: #f7a36d; }
+  .node { fill: var(--ink); } .nl { fill: var(--bg); font: 700 13px var(--font); }
+  .filter { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; } .fi { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+  .ff[data-off] .filter { stroke-dasharray: 4 3; stroke: var(--ink-3); }
+  .lab { fill: var(--ink-3); font: 500 12px var(--font); }
+  .ctrl { display: flex; flex-wrap: wrap; gap: var(--s-5); align-items: center; justify-content: space-between; }
+  .sw { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px 6px 6px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); font: 650 var(--t-sm) var(--font); color: var(--ink); cursor: pointer; }
+  .knob { width: 40px; height: 24px; border-radius: 999px; background: var(--ink); position: relative; transition: background var(--t-ui); }
+  .knob::after { content: ''; position: absolute; top: 3px; left: 19px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); transition: left var(--t-ui) var(--ease); }
+  .sw[aria-checked=false] .knob { background: var(--line-2); } .sw[aria-checked=false] .knob::after { left: 3px; }
+  dl { display: flex; gap: var(--s-5); margin: 0; }
+  dl div { display: grid; } dt { font-size: var(--t-xs); color: var(--ink-3); } dd { margin: 0; font-weight: 700; font-size: var(--t-lg); }
+  [data-bad] { color: var(--bad); }
+</style>
+
+<script>
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-ff]').forEach(root => {
+    const svg = root.querySelector('svg')!;
+    const g = root.querySelector('.dots')!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const left = [...svg.querySelectorAll<SVGPathElement>('[id^=ffl]')];
+    const right = [...svg.querySelectorAll<SVGPathElement>('[id^=ffr]')];
+    const mid = svg.querySelector<SVGPathElement>('#ffmid')!, drop = svg.querySelector<SVGPathElement>('#ffdrop')!;
+    const sw = root.querySelector<HTMLButtonElement>('[data-sw]')!;
+    const elIn = root.querySelector('[data-in]')!, elBl = root.querySelector('[data-bl]')!, elBad = root.querySelector('[data-bad]')!;
+    let on = true, nIn = 0, nBl = 0, nBad = 0;
+    type P = { el: SVGCircleElement; seg: number; t: number; bad: boolean; l: SVGPathElement; r: SVGPathElement };
+    let ps: P[] = [];
+    const fmt = (n: number) => n.toLocaleString('en-US');
+    const add = () => {
+      const el = document.createElementNS(NS, 'circle'); el.setAttribute('r', '3.2'); g.appendChild(el);
+      ps.push({ el, seg: 0, t: 0, bad: Math.random() < 0.2, l: left[(Math.random() * left.length) | 0], r: right[(Math.random() * right.length) | 0] });
+      nIn += 1;
+    };
+    const place = (p: P) => {
+      const path = p.seg === 0 ? p.l : p.seg === 1 ? mid : p.seg === 2 ? p.r : drop;
+      const pt = path.getPointAtLength(path.getTotalLength() * Math.min(1, p.t));
+      p.el.setAttribute('cx', String(pt.x)); p.el.setAttribute('cy', String(pt.y));
+      p.el.setAttribute('fill', p.seg === 3 ? '#8a94a8' : p.seg === 2 ? (p.bad ? '#8a94a8' : '#f26b1d') : p.bad && p.seg === 1 ? '#5e6b84' : '#1d5fd1');
+    };
+    const tick = (dt: number) => {
+      acc += dt * 7; while (acc >= 1) { acc--; add(); }
+      for (const p of ps) {
+        p.t += dt * (p.seg === 1 ? 2.4 : 0.9);
+        if (p.t >= 1) {
+          p.t = 0;
+          if (p.seg === 0) p.seg = 1;
+          else if (p.seg === 1) { if (p.bad && on) { p.seg = 3; nBl++; } else { p.seg = 2; if (p.bad) nBad++; } }
+          else { p.el.remove(); p.seg = 9; }
+        }
+        if (p.seg !== 9) place(p);
+      }
+      ps = ps.filter(p => p.seg !== 9);
+      elIn.textContent = fmt(nIn * 1200); elBl.textContent = fmt(nBl * 1200); elBad.textContent = fmt(nBad * 1200);
+    };
+    let acc = 0, last = 0, raf = 0, vis = false;
+    const loop = (now: number) => { const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; tick(dt); raf = requestAnimationFrame(loop); };
+    const run = () => { cancelAnimationFrame(raf); if (vis && !RM && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+    // still frame for first paint and reduced motion
+    for (let i = 0; i < 26; i++) { add(); const p = ps[ps.length - 1]; p.seg = i % 3; p.t = Math.random(); if (p.seg === 2 && p.bad) p.bad = false; place(p); }
+    nIn = 4200; nBl = 840; tick(0);
+    sw.addEventListener('click', () => {
+      on = !on; sw.setAttribute('aria-checked', String(on));
+      sw.querySelector('.txt')!.textContent = on ? 'Fraud filter on' : 'Fraud filter off';
+      on ? root.removeAttribute('data-off') : root.setAttribute('data-off', '');
+      if (RM) { nBad += on ? 0 : 840; nBl += on ? 840 : 0; tick(0); }
+    });
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; run(); }).observe(root);
+    document.addEventListener('visibilitychange', run);
+  });
+</script>

@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import Globe from '../components/demos/Globe.astro';
+import FraudFilter from '../components/demos/FraudFilter.astro';
+import RoasEngine from '../components/demos/RoasEngine.astro';
+import PeopleImage from '../components/PeopleImage.astro';
+import Proof from '../components/Proof.astro';
+import CTA from '../components/CTA.astro';
+import { stats, mmps, exchanges } from '../data/site';
+import { cases } from '../data/cases';
+import { hasPeopleMedia } from '../lib/media';
+const showJ = hasPeopleMedia('jakarta');
+
+const solutions = [
+  { h: 'User acquisition', p: 'Bid for the users who reach your revenue event, not just the install.', href: '/solutions/user-acquisition' },
+  { h: 'Retargeting', p: 'Bring back lapsed users with ads built from what they looked at.', href: '/solutions/retargeting' },
+  { h: 'Performance CTV', p: 'Streaming TV spots that end in an install, measured through your MMP.', href: '/solutions/ctv' },
+  { h: 'Branding', p: 'Brand-safe reach in premium apps, with formats people notice.', href: '/solutions/branding' },
+  { h: 'Self-serve DSP', p: 'Run Radian yourself across 40+ exchanges, with no minimum spend.', href: '/solutions/self-serve-dsp' },
+  { h: 'For publishers', p: 'Add 3dot14 demand to your auction and raise yield.', href: '/programmatic/publishers' },
+];
+const regions = [
+  { name: 'India', href: '/regions/india', note: 'Gurugram · Bengaluru · Mumbai' },
+  { name: 'Southeast Asia', href: '/regions/southeast-asia', note: 'Singapore · Jakarta' },
+  { name: 'Middle East', href: '/regions/mena', note: 'Dubai' },
+  { name: 'Latin America', href: '/regions/latam', note: 'Mexico · Brazil · Colombia' },
+];
+---
+<Base title="3dot14 · The performance DSP for high-growth markets" description="Radian, 3dot14's machine-learning DSP, helps app marketers in India, Southeast Asia, the Middle East and Latin America buy users who go on to pay.">
+  <section class="hero">
+    <div class="wrap split">
+      <div class="copy">
+        <p class="kicker">Radian, the performance DSP for high-growth markets</p>
+        <h1>Grow your app with users who pay back</h1>
+        <p class="lede">Radian predicts the value of every impression before it bids, so your budget goes to people who ride, deposit, play and buy, not just install.</p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-lead>Talk to growth</button>
+          <a class="btn btn-ghost" href="/platform">How Radian works</a>
+        </div>
+        <ul class="regions" aria-label="Markets we run">
+          {regions.map(r => <li><a href={r.href}><b>{r.name}</b><span>{r.note}</span></a></li>)}
+        </ul>
+      </div>
+      <Globe />
+    </div>
+  </section>
+
+  <section class="section tight alt">
+    <div class="wrap stats">
+      {stats.map(s => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class:list={['wrap', 'why', { split: showJ }]}>
+      <div class="head" style="margin-bottom:0">
+        <p class="kicker">Why Radian</p>
+        <h2>Installs are cheap. Users who pay are not.</h2>
+        <p class="lede">An install-optimised campaign buys whoever downloads. Radian pays more for users predicted to reach your revenue event and less for those who won't, so the same budget ends up with better users.</p>
+        <ul class="ticks">
+          <li>Predicts conversion probability and value on every bid request</li>
+          <li>Filters fraud before it spends, not after</li>
+          <li>Local teams in eight markets who know your users</li>
+        </ul>
+      </div>
+      <PeopleImage name="jakarta" alt="A woman in Jakarta looks at her phone while app icons orbit it, one highlighted in orange" />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head"><p class="kicker">How Radian optimises</p><h2>Learn, optimise, then scale</h2><p class="lede">Each stage is judged on a different number. Your dashboard shows which one your campaign is in.</p></div>
+      <RoasEngine />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><p class="kicker">Solutions</p><h2>One platform from first install to repeat purchase</h2></div>
+      <div class="grid g3">
+        {solutions.map(s => <a class="card link" href={s.href}><h3>{s.h}</h3><p>{s.p}</p></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap split">
+      <div class="head" style="margin-bottom:0">
+        <p class="kicker">Fraud prevention</p>
+        <h2>Bad traffic is dropped before we bid</h2>
+        <p class="lede">Most fraud tools refund fake installs after you have paid for them. Radian checks each request first, so your budget only competes for real people. Switch the filter off to see the difference.</p>
+        <a class="more-link" href="/platform/fraud-prevention">How the filter works</a>
+      </div>
+      <FraudFilter />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><p class="kicker">Results</p><h2>What growth teams get from Radian</h2></div>
+      <div class="grid g3">
+        {cases.slice(0, 3).map(c => (
+          <article class="card">
+            <p class="kicker">{c.client} · {c.market}</p>
+            <p class="metric">{c.metric}</p>
+            <p>{c.headline}</p>
+            {c.page ? <a class="more" href={`/case-studies/${c.slug}`}>Read the story</a> : <a class="more" href="/case-studies">See all results</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Proof index={0} />
+
+  <section class="section tight alt">
+    <div class="wrap integ">
+      <div><p class="kicker">Integrations</p><h2 class="h2s">Plugged into the exchanges and MMPs you already use</h2></div>
+      <dl>
+        <div><dt>Measurement partners</dt><dd>{mmps.join(', ')}</dd></div>
+        <div><dt>Exchanges and SSPs</dt><dd>{exchanges.join(', ')}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <CTA />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(32px, 5vw, 72px) clamp(48px, 6vw, 88px); }
+  .copy { display: grid; gap: var(--s-5); }
+  .regions { list-style: none; padding: 0; margin: var(--s-3) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-5); border-top: 1px solid var(--line); }
+  .regions a { display: grid; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .regions a:hover b { color: var(--orange-ink); }
+  .regions b { font-weight: 600; } .regions span { font-size: var(--t-xs); color: var(--ink-3); }
+  .why { align-items: center; }
+  .why .ticks { margin-top: var(--s-3); }
+  .card.link { text-decoration: none; color: var(--ink); transition: border-color var(--t-ui) var(--ease); }
+  .card.link:hover { border-color: var(--ink); }
+  .card.link h3::after { content: ' ›'; color: var(--orange); }
+  .metric { font-size: var(--t-3xl); line-height: 1; font-weight: 500; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+  .more-link { font-weight: 600; }
+  .integ { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s-6); align-items: start; }
+  @media (max-width: 860px) { .integ { grid-template-columns: minmax(0, 1fr); } }
+  .h2s { font-size: var(--t-2xl); }
+  .integ dl { margin: 0; display: grid; gap: var(--s-4); }
+  .integ dt { font-weight: 600; } .integ dd { margin: 4px 0 0; color: var(--ink-2); }
+</style>

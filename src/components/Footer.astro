@@ -1,0 +1,50 @@
+---
+import { footer, legal, company, offices } from '../data/site';
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+<footer class="ft">
+  <div class="wrap">
+    <div class="top">
+      <div class="about">
+        <Logo height={34} />
+        <p>Radian is 3dot14's machine-learning DSP. It helps app marketers in India, Southeast Asia, the Middle East and Latin America buy users who go on to pay.</p>
+        <p class="offices">{offices.map(o => o.city).join(' · ')}</p>
+        <div class="social">
+          <a href={company.social.linkedin} rel="noopener">LinkedIn</a>
+          <a href={company.social.facebook} rel="noopener">Facebook</a>
+          <a href={`mailto:${company.email.general}`}>{company.email.general}</a>
+        </div>
+      </div>
+      {footer.map(col => (
+        <nav aria-label={col.title}>
+          <p class="h">{col.title}</p>
+          <ul>{col.links.map(l => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="base">
+      <p>© {year} 3dot14. All rights reserved.</p>
+      <ul>{legal.map(l => <li><a href={l.href}>{l.label}</a></li>)}<li><button type="button" class="linkish" data-consent-open>Cookie settings</button></li></ul>
+      <p class="pi" aria-hidden="true">π ≈ 3.14159</p>
+    </div>
+  </div>
+</footer>
+<style>
+  .ft { background: var(--navy); color: #b7c3d8; padding-block: var(--s-8) var(--s-6); margin-top: 0; }
+  .top { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: var(--s-6); }
+  @media (max-width: 1000px) { .top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .about { grid-column: 1 / -1; } }
+  .about { display: grid; gap: var(--s-4); align-content: start; max-width: 380px; }
+  .about :global(svg) { filter: none; }
+  .about p { font-size: var(--t-sm); }
+  .offices { color: #8ea0bf; }
+  .social { display: flex; flex-wrap: wrap; gap: var(--s-4); font-size: var(--t-sm); }
+  .h { color: #fff; font-weight: 700; font-size: var(--t-sm); margin-bottom: var(--s-3); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  a, .linkish { color: #b7c3d8; text-decoration: none; font-size: var(--t-sm); padding: 4px 0; display: inline-block; }
+  a:hover, .linkish:hover { color: #fff; text-decoration: underline; }
+  .linkish { background: none; border: 0; font-family: inherit; cursor: pointer; }
+  .base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid #22304b; font-size: var(--t-sm); }
+  .base ul { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+  .pi { font-variant-numeric: lining-nums tabular-nums; color: #f26b1d; }
+</style>

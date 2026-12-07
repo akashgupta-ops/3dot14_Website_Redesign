@@ -1,0 +1,22 @@
+# Old 3dot14.co URLs → new structure (Cloudflare Pages and Netlify both read this file)
+/user-acquisition          /solutions/user-acquisition   301
+/retargeting               /solutions/retargeting        301
+/branding                  /solutions/branding           301
+/ctv                       /solutions/ctv                301
+/self-serve-dsp            /solutions/self-serve-dsp     301
+/dot-context               /solutions/contextual-targeting 301
+/machine-learning          /platform/machine-learning    301
+/creative-technology       /platform/creative-technology 301
+/gaming                    /industries/gaming            301
+/our-approach              /platform                     301
+/about-us                  /company/about                301
+/career                    /company/careers              301
+/contact-us                /company/contact              301
+/blog                      /resources/blog               301
+/glossary                  /resources/glossary           301
+/studio                    /platform/creative-technology 301
+/offers                    /company/contact              301
+/privacy-policy            /legal/privacy                301
+/terms-and-conditions      /legal/terms                  301
+/case-studies/story/gojek-case-study  /case-studies/gojek  301
+/case-studies/story/*      /case-studies                 301

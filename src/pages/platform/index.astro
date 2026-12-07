@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import RoasEngine from '../../components/demos/RoasEngine.astro';
+import FraudFilter from '../../components/demos/FraudFilter.astro';
+import PeopleImage from '../../components/PeopleImage.astro';
+import CTA from '../../components/CTA.astro';
+import { hasPeopleMedia } from '../../lib/media';
+const showM = hasPeopleMedia('marketer');
+const parts = [
+  { h: 'Machine learning', p: 'Scores every bid request for conversion probability and value, then prices the bid.', href: '/platform/machine-learning' },
+  { h: 'Fraud prevention', p: 'Drops spoofed, bot and data-centre traffic before the auction.', href: '/platform/fraud-prevention' },
+  { h: 'Creative technology', p: 'Builds, localises and tests ad variants, and shifts budget to the winners.', href: '/platform/creative-technology' },
+  { h: 'Integrations', p: '40+ exchanges and SSPs on the supply side; your MMP on the measurement side.', href: '/platform/integrations' },
+];
+---
+<Base title="How Radian works" description="Radian, 3dot14's DSP, learns from installs, optimises for your down-funnel event, then scales on ROAS. Here is how each part works.">
+  <section class="section">
+    <div class="wrap">
+      <Crumbs items={[{ label: 'Platform' }]} />
+      <div class:list={[{ split: showM }]}>
+        <div class="copy">
+          <p class="kicker">Radian</p>
+          <h1>How Radian decides who to bid on</h1>
+          <p class="lede">Radian is the DSP 3dot14 built in 2019. It reads each bid request, filters what looks fake, predicts what a real user is worth to you, and bids accordingly, thousands of times a second.</p>
+          <div class="actions"><button class="btn btn-primary" type="button" data-lead>Talk to growth</button><a class="btn btn-ghost" href="/solutions/self-serve-dsp">Try self-serve</a></div>
+        </div>
+        <PeopleImage name="marketer" alt="A UA manager at a laptop with a ring of app icons and bid lines above it" />
+      </div>
+    </div>
+  </section>
+  <section class="section alt"><div class="wrap"><div class="head"><h2>Three stages, three numbers</h2></div><RoasEngine /></div></section>
+  <section class="section"><div class="wrap"><div class="head"><h2>The parts of the platform</h2></div>
+    <div class="grid g2">{parts.map(p => <a class="card link" href={p.href}><h3>{p.h}</h3><p>{p.p}</p></a>)}</div>
+  </div></section>
+  <section class="section alt"><div class="wrap split"><div class="head" style="margin-bottom:0"><h2>Filtered before the bid</h2><p class="lede">The fraud filter runs on every request. Switch it off to see what would get through.</p></div><FraudFilter /></div></section>
+  <CTA />
+</Base>
+<style>
+  .copy { display: grid; gap: var(--s-5); max-width: 860px; }
+  .card.link { text-decoration: none; color: var(--ink); } .card.link:hover { border-color: var(--ink); }
+  .card.link h3::after { content: ' ›'; color: var(--orange); }
+</style>

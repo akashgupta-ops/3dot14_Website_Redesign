@@ -1,0 +1,68 @@
+---
+// Theme-aware hero media from public/images/people/:
+//   <name>-day.webp  / <name>-night.webp   stills (also the video poster)
+//   <name>-day.mp4   / <name>-night.mp4    optional silent loops (+ .webm)
+// Day shows in the light theme, night in the dark theme. Hidden media is not
+// downloaded. Videos never autoplay for visitors who prefer reduced motion,
+// and have a pause button (WCAG 2.2.2). If no file exists, nothing renders.
+import fs from 'node:fs';
+import path from 'node:path';
+interface Props { name: string; alt: string; caption?: string; class?: string; eager?: boolean }
+const { name, alt, caption, class: cls, eager = false } = Astro.props;
+const dir = path.join(process.cwd(), 'public', 'images', 'people');
+const has = (f: string) => fs.existsSync(path.join(dir, f));
+const url = (f: string) => `/images/people/${f}`;
+const pick = (mode: 'day' | 'night') => {
+  const still = has(`${name}-${mode}.webp`) ? `${name}-${mode}.webp` : mode === 'day' && has(`${name}.webp`) ? `${name}.webp` : null;
+  const mp4 = has(`${name}-${mode}.mp4`) ? `${name}-${mode}.mp4` : null;
+  const webm = has(`${name}-${mode}.webm`) ? `${name}-${mode}.webm` : null;
+  return still || mp4 ? { still, mp4, webm } : null;
+};
+const day = pick('day');
+const night = pick('night');
+const variants = [day && { mode: 'day', ...day }, night && { mode: 'night', ...night }].filter(Boolean) as { mode: string; still: string | null; mp4: string | null; webm: string | null }[];
+const themed = variants.length > 1;
+const anyVideo = variants.some(v => v.mp4);
+---
+{variants.length > 0 && (
+  <figure class:list={['people', cls]} data-people>
+    {variants.map(v => (
+      v.mp4 ? (
+        <video data-theme-img={themed ? v.mode : undefined} muted loop playsinline preload="none" poster={v.still ? url(v.still) : undefined} aria-label={alt} width="1536" height="1024">
+          {v.webm && <source src={url(v.webm)} type="video/webm" />}
+          <source src={url(v.mp4)} type="video/mp4" />
+        </video>
+      ) : (
+        <img data-theme-img={themed ? v.mode : undefined} src={url(v.still!)} alt={alt} width="1536" height="1024" loading={eager && v.mode === 'day' ? 'eager' : 'lazy'} decoding="async" />
+      )
+    ))}
+    {anyVideo && <button class="vp" type="button" aria-pressed="false" data-vp>Pause</button>}
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+)}
+<style>
+  .people { margin: 0; position: relative; }
+  .people img, .people video { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); background: var(--panel); }
+  .vp { position: absolute; right: 10px; bottom: 10px; font: 600 var(--t-xs)/1 var(--font); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; min-height: 32px; cursor: pointer; }
+  figcaption { margin-top: 8px; font-size: var(--t-xs); color: var(--ink-3); }
+</style>
+<script>
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-people]').forEach(fig => {
+    const vids = [...fig.querySelectorAll('video')];
+    if (!vids.length) return;
+    const btn = fig.querySelector<HTMLButtonElement>('[data-vp]')!;
+    let paused = RM.matches, vis = false;
+    const visibleVid = () => vids.find(v => getComputedStyle(v).display !== 'none');
+    const sync = () => {
+      vids.forEach(v => { const shown = v === visibleVid(); if (shown && vis && !paused && !document.hidden) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
+      btn.setAttribute('aria-pressed', String(paused)); btn.textContent = paused ? 'Play' : 'Pause';
+    };
+    btn.addEventListener('click', () => { paused = !paused; sync(); });
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; sync(); }).observe(fig);
+    document.addEventListener('visibilitychange', sync);
+    addEventListener('themechange', sync);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+    RM.addEventListener('change', () => { paused = RM.matches; sync(); });
+  });
+</script>

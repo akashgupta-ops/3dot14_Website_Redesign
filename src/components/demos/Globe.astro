@@ -1,0 +1,134 @@
+---
+// Hero globe: bid requests arcing between Radian's markets. Orange arcs are
+// bids that find a high-value user. Time-based (same speed at 60 or 120 Hz),
+// pauses off-screen and in background tabs, has a pause button, and draws one
+// still frame under reduced motion.
+---
+<figure class="globe" data-globe>
+  <canvas aria-hidden="true"></canvas>
+  <div class="legend">
+    <span><i class="b"></i>Bid request</span>
+    <span><i class="o"></i>High-value user found</span>
+  </div>
+  <button class="pause" type="button" aria-pressed="false" data-pause>Pause animation</button>
+  <figcaption class="visually-hidden">Animated globe showing bid requests travelling between markets in India, Southeast Asia, the Middle East and Latin America. Illustration, not live data.</figcaption>
+  <span class="sim">Illustration</span>
+</figure>
+
+<style>
+  .globe { position: relative; margin: 0; aspect-ratio: 1 / 1; width: 100%; max-width: 560px; justify-self: center; }
+  .globe::before { content: ''; position: absolute; inset: 7%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--surface), var(--blue-soft) 70%); box-shadow: 0 0 0 1px rgba(29,95,209,.12), 0 0 80px 10px rgba(59,140,242,.12); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .legend { position: absolute; left: 0; bottom: 0; display: flex; gap: 14px; font-size: var(--t-xs); color: var(--ink-3); }
+  .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .legend .b { background: var(--blue); } .legend .o { background: var(--orange); }
+  .pause { position: absolute; right: 0; bottom: -2px; font: 600 var(--t-xs)/1 var(--font); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; min-height: 32px; cursor: pointer; }
+  .sim { position: absolute; right: 0; top: 0; }
+</style>
+
+<script>
+  type V = [number, number, number];
+  const MARKETS: [string, number, number][] = [
+    ['Delhi', 28.6, 77.2], ['Mumbai', 19.1, 72.9], ['Bengaluru', 12.97, 77.6], ['Jakarta', -6.2, 106.8], ['Singapore', 1.35, 103.8],
+    ['Manila', 14.6, 121], ['Bangkok', 13.75, 100.5], ['Ho Chi Minh City', 10.8, 106.7], ['Dubai', 25.2, 55.3], ['Riyadh', 24.7, 46.7],
+    ['Cairo', 30, 31.2], ['Istanbul', 41, 29], ['Lagos', 6.5, 3.4], ['São Paulo', -23.5, -46.6], ['Mexico City', 19.4, -99.1],
+    ['Bogotá', 4.7, -74.1], ['Seoul', 37.6, 127], ['London', 51.5, -0.1], ['San Francisco', 37.8, -122.4],
+  ];
+  const ll = (la: number, lo: number): V => { la *= Math.PI / 180; lo *= Math.PI / 180; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]; };
+  const M = MARKETS.map(([n, a, b]) => ({ n, v: ll(a, b), lit: 0 }));
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isDark = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); };
+
+  document.querySelectorAll<HTMLElement>('[data-globe]').forEach(async (root) => {
+    const cv = root.querySelector('canvas')!;
+    const ctx = cv.getContext('2d')!;
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-pause]')!;
+    let land: V[] = [];
+    try {
+      const buf = await (await fetch('/data/land.bin')).arrayBuffer();
+      const dv = new DataView(buf);
+      for (let i = 0; i < dv.byteLength; i += 4) land.push(ll(dv.getInt16(i, true) / 10, dv.getInt16(i + 2, true) / 10));
+    } catch { land = []; }
+
+    let W = 0, H = 0, R = 0, cx = 0, cy = 0;
+    const DPR = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
+    const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); R = Math.min(W, H) * 0.43; cx = W / 2; cy = H / 2; };
+    let yaw = -1.25; const pitch = 0.35;
+    const cyw = () => Math.cos(yaw), syw = () => Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const out: V = [0, 0, 0];
+    const rot = (v: V, o: V = out) => { const c = cyw(), s = syw(); const x1 = v[0] * c + v[2] * s, z1 = -v[0] * s + v[2] * c; o[0] = x1; o[1] = v[1] * cp - z1 * sp; o[2] = v[1] * sp + z1 * cp; return o; };
+    const slerp = (a: V, b: V, t: number): V => { const d = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])); const om = Math.acos(d), so = Math.sin(om) || 1e-6; const k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so; return [a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2, a[2] * k1 + b[2] * k2]; };
+
+    type Arc = { a: V; b: V; mb: typeof M[number]; t: number; hv: boolean; h: number };
+    let arcs: Arc[] = [];
+    const spawn = () => {
+      const front = M.filter(m => rot(m.v)[2] > 0.1);
+      const pool = front.length > 3 ? front : M;
+      const A = pool[(Math.random() * pool.length) | 0]; let B = A;
+      while (B === A) B = pool[(Math.random() * pool.length) | 0];
+      const ang = Math.acos(Math.max(-1, Math.min(1, A.v[0] * B.v[0] + A.v[1] * B.v[1] + A.v[2] * B.v[2])));
+      arcs.push({ a: A.v, b: B.v, mb: B, t: 0, hv: Math.random() < 0.22, h: 0.08 + ang * 0.16 });
+    };
+    const BANDS = 6; const bandPaths: Path2D[] = [];
+    const draw = () => {
+      const dk = isDark(), landRGB = dk ? '127,176,255' : '29,95,209', inkRGB = dk ? '238,242,248' : '11,18,32';
+      ctx.clearRect(0, 0, W, H);
+      // land dots, batched into alpha bands (one fill per band)
+      for (let i = 0; i < BANDS; i++) bandPaths[i] = new Path2D();
+      const p: V = [0, 0, 0];
+      for (let i = 0; i < land.length; i++) {
+        rot(land[i], p); if (p[2] < 0) continue;
+        const band = Math.min(BANDS - 1, (p[2] * BANDS) | 0), s = 0.8 + 0.8 * p[2];
+        bandPaths[band].rect(cx + p[0] * R - s / 2, cy - p[1] * R - s / 2, s, s);
+      }
+      for (let i = 0; i < BANDS; i++) { ctx.fillStyle = `rgba(${landRGB},${(0.18 + 0.62 * ((i + 0.5) / BANDS)).toFixed(2)})`; ctx.fill(bandPaths[i]); }
+      // arcs
+      for (const A of arcs) {
+        const head = Math.min(1, A.t), tail = Math.max(0, A.t - 0.45);
+        ctx.beginPath(); let started = false;
+        for (let k = 0; k <= 20; k++) {
+          const t = tail + (head - tail) * k / 20, v = slerp(A.a, A.b, t), lift = 1 + A.h * Math.sin(Math.PI * t);
+          rot(v, p); const x = cx + p[0] * R * lift, y = cy - p[1] * R * lift;
+          if (p[2] < -0.05 && Math.hypot(x - cx, y - cy) < R) { started = false; continue; }
+          started ? ctx.lineTo(x, y) : ctx.moveTo(x, y); started = true;
+        }
+        ctx.strokeStyle = A.hv ? 'rgba(242,107,29,.9)' : `rgba(${landRGB},.55)`; ctx.lineWidth = A.hv ? 1.8 : 1.2; ctx.stroke();
+      }
+      // markets
+      for (const m of M) {
+        rot(m.v, p); if (p[2] < 0.02) continue;
+        const x = cx + p[0] * R, y = cy - p[1] * R, a = 0.4 + 0.6 * p[2];
+        if (m.lit > 0) { ctx.fillStyle = `rgba(242,107,29,${0.18 * a})`; ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.283); ctx.fill(); }
+        ctx.fillStyle = m.lit > 0 ? `rgba(242,107,29,${a})` : `rgba(${inkRGB},${a * 0.85})`;
+        ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.283); ctx.fill();
+      }
+    };
+    const step = (dt: number) => {
+      yaw += 0.09 * dt;
+      acc += 1.6 * dt; while (acc >= 1) { acc--; spawn(); }
+      for (const A of arcs) { A.t += 0.42 * dt; if (A.t >= 1 && A.hv) A.mb.lit = 2.5; }
+      arcs = arcs.filter(A => A.t < 1.45);
+      for (const m of M) if (m.lit > 0) m.lit -= dt;
+    };
+    let acc = 0, last = 0, raf = 0, visible = false, paused = RM;
+    const loop = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+      step(dt); draw();
+      raf = requestAnimationFrame(loop);
+    };
+    const run = () => { cancelAnimationFrame(raf); if (visible && !paused && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+    size();
+    // a meaningful still frame: a few arcs mid-flight
+    for (let i = 0; i < 10; i++) { spawn(); arcs[arcs.length - 1].t = Math.random() * 0.9; }
+    M.slice(0, 5).forEach(m => (m.lit = 1));
+    draw();
+    new ResizeObserver(() => { size(); draw(); }).observe(cv);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(root);
+    document.addEventListener('visibilitychange', run);
+    addEventListener('themechange', () => draw());
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw());
+    pauseBtn.setAttribute('aria-pressed', String(paused));
+    pauseBtn.textContent = paused ? 'Play animation' : 'Pause animation';
+    pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.setAttribute('aria-pressed', String(paused)); pauseBtn.textContent = paused ? 'Play animation' : 'Pause animation'; run(); });
+  });
+</script>

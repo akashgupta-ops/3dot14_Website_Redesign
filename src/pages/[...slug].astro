@@ -1,0 +1,10 @@
+---
+// Builds every solution, industry, region and platform page from src/data/pages.ts.
+import Detail from '../layouts/Detail.astro';
+import { pages } from '../data/pages';
+export function getStaticPaths() {
+  return Object.keys(pages).map(slug => ({ params: { slug }, props: { page: pages[slug] } }));
+}
+const { page } = Astro.props;
+---
+<Detail page={page} />

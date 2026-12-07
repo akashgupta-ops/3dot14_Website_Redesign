@@ -1,0 +1,26 @@
+---
+// Simple layout for company, resource and legal pages.
+import Base from './Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+interface Props { title: string; description: string; h1: string; lede?: string; crumbs: { label: string; href?: string }[]; kicker?: string; noindex?: boolean; schema?: Record<string, unknown>[]; wide?: boolean }
+const { title, description, h1, lede, crumbs, kicker, noindex, schema, wide } = Astro.props;
+---
+<Base title={title} description={description} noindex={noindex} schema={schema}>
+  <section class="section top">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <div class="intro">
+        {kicker && <p class="kicker">{kicker}</p>}
+        <h1>{h1}</h1>
+        {lede && <p class="lede">{lede}</p>}
+        <slot name="intro" />
+      </div>
+    </div>
+  </section>
+  <div class:list={['body', { wide }]}><slot /></div>
+</Base>
+<style>
+  .top { padding-bottom: var(--s-6); }
+  .intro { display: grid; gap: var(--s-4); max-width: 820px; }
+  .body { padding-bottom: var(--s-8); }
+</style>

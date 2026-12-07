@@ -1,0 +1,30 @@
+---
+import { clients, testimonials } from '../data/site';
+const { index = 0, showClients = true } = Astro.props;
+const t = testimonials[index % testimonials.length];
+---
+<section class="section tight proof">
+  <div class="wrap grid">
+    {showClients && (
+      <div class="names">
+        <p class="kicker">Growth teams that use 3dot14</p>
+        <ul>{clients.map(c => <li>{c}</li>)}</ul>
+      </div>
+    )}
+    <figure class="quote">
+      <blockquote><p>“{t.quote}”</p></blockquote>
+      <figcaption><b>{t.name}</b><span>{t.role}, {t.company}</span></figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .proof .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s-8); align-items: start; }
+  @media (max-width: 860px) { .proof .grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } }
+  .names ul { list-style: none; padding: 0; margin: var(--s-4) 0 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
+  .names li { font-weight: 700; font-size: var(--t-lg); color: var(--ink-2); }
+  .quote { margin: 0; border-left: 4px solid var(--orange); padding-left: var(--s-5); }
+  blockquote { margin: 0; }
+  blockquote p { font-size: var(--t-xl); line-height: 1.4; font-weight: 500; }
+  figcaption { margin-top: var(--s-4); display: grid; font-size: var(--t-sm); }
+  figcaption span { color: var(--ink-3); }
+</style>

@@ -1,0 +1,36 @@
+---
+import Text from '../../layouts/Text.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { offices, company } from '../../data/site';
+const desks = [
+  { h: 'Sales', p: 'Plan a campaign or ask about pricing.', mail: company.email.sales },
+  { h: 'Support', p: 'Questions about an existing campaign or setup.', mail: company.email.support },
+  { h: 'Press and partnerships', p: 'Media enquiries and collaborations.', mail: company.email.press },
+  { h: 'Careers', p: 'Send your CV, or see open roles on LinkedIn.', mail: company.email.hiring },
+];
+---
+<Text title="Contact 3dot14" description="Talk to a 3dot14 growth specialist, or find our offices in Gurugram, Bengaluru, Mumbai, Dubai, Singapore, Jakarta, Seoul, London and San Francisco." h1="Talk to a growth specialist" lede="Tell us about your app, market and goal. We reply within one working day." crumbs={[{ label: 'Company' }, { label: 'Contact' }]}>
+  <section class="wrap layout">
+    <div class="formcard"><LeadForm id="contact-form" inline /></div>
+    <aside>
+      <h2 class="h">Other ways to reach us</h2>
+      <ul class="desks">{desks.map(d => <li><b>{d.h}</b><span>{d.p}</span><a href={`mailto:${d.mail}`}>{d.mail}</a></li>)}</ul>
+    </aside>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head"><h2>Offices</h2></div>
+      <div class="grid g3">{offices.map(o => <address class="card"><h3>{o.city}{o.hq ? ' (HQ)' : ''}</h3><p>{o.address}</p><p class="muted small">{o.country}</p></address>)}</div>
+    </div>
+  </section>
+</Text>
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s-7); align-items: start; padding-bottom: var(--s-8); }
+  @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  .formcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 32px); }
+  .h { font-size: var(--t-xl); margin-bottom: var(--s-4); }
+  .desks { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-4); }
+  .desks li { display: grid; gap: 2px; padding-bottom: var(--s-4); border-bottom: 1px solid var(--line); }
+  .desks span { color: var(--ink-2); font-size: var(--t-sm); }
+  address { font-style: normal; }
+</style>

@@ -1,0 +1,12 @@
+---
+import Text from '../layouts/Text.astro';
+---
+<Text title="Page not found" description="This page doesn't exist." h1="This page doesn't exist" lede="It may have moved when we rebuilt the site. Try one of these instead." crumbs={[{ label: 'Not found' }]} noindex>
+  <section class="wrap"><ul class="rel">
+    <li><a href="/">Home</a></li><li><a href="/platform">How Radian works</a></li><li><a href="/solutions/user-acquisition">User acquisition</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/company/contact">Contact</a></li>
+  </ul></section>
+</Text>
+<style>
+  .rel { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .rel a { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 16px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; }
+</style>

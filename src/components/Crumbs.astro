@@ -1,0 +1,12 @@
+---
+const { items } = Astro.props as { items: { label: string; href?: string }[] };
+---
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="/">Home</a></li>
+  {items.map((i, n) => <li>{i.href && n < items.length - 1 ? <a href={i.href}>{i.label}</a> : <span aria-current="page">{i.label}</span>}</li>)}
+</ol></nav>
+<style>
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 var(--s-5); font-size: var(--t-xs); color: var(--ink-3); }
+  .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--line-2); }
+  .crumbs a { color: var(--ink-3); }
+</style>

@@ -1,0 +1,38 @@
+---
+import Text from '../../layouts/Text.astro';
+import DraftNotice from '../../components/DraftNotice.astro';
+import { company } from '../../data/site';
+---
+<Text title="Privacy policy" description="How 3dot14 collects and uses personal data on this website and in its advertising services." h1="Privacy policy" lede="How we handle personal data on this website and in our advertising services." crumbs={[{ label: 'Legal' }, { label: 'Privacy policy' }]} noindex>
+  <section class="wrap prose">
+    <DraftNotice />
+    <h2>Who we are</h2>
+    <p>3dot14 ("3dot14", "we", "us") operates this website and the Radian advertising platform. For questions about this policy or your data, email <a href={`mailto:${company.email.general}`}>{company.email.general}</a>.</p>
+    <h2>Data we collect on this website</h2>
+    <ul>
+      <li><b>Enquiry forms:</b> your name, work email, company, app, region, company type, budget range, goal and message.</li>
+      <li><b>Campaign source:</b> the page you landed on, the referring site and campaign tags (UTM parameters, click IDs), so we know which marketing reached you.</li>
+      <li><b>Cookies and similar technologies:</b> essential cookies always; analytics and advertising cookies only if you accept them. See our <a href="/legal/cookies">cookie policy</a>.</li>
+    </ul>
+    <h2>Why we use it</h2>
+    <ul>
+      <li>To reply to your enquiry and, where you agree, to contact you about our services (consent).</li>
+      <li>To run and secure this website (legitimate interests).</li>
+      <li>To measure our own marketing, if you accept analytics and advertising cookies (consent).</li>
+      <li>To meet legal obligations.</li>
+    </ul>
+    <h2>Data processed by our advertising services</h2>
+    <p>When Radian buys ads, it processes non-identifying device and contextual information from ad exchanges, such as device type, operating system, app, approximate location and advertising identifiers where permitted. We use it to decide which ads to show, prevent fraud, cap frequency and report results to advertisers. We do not sell personal data.</p>
+    <h2>Sharing</h2>
+    <p>We share data with service providers who help us run the business (for example hosting, email and CRM), with advertising partners as needed to deliver campaigns, and with authorities where the law requires it. Providers act on our instructions.</p>
+    <h2>International transfers</h2>
+    <p>We operate in several countries. Where data moves across borders, we use appropriate safeguards required by applicable law.</p>
+    <h2>How long we keep it</h2>
+    <p>Enquiry data is kept for as long as needed to respond and manage our relationship, and then deleted or anonymised. Advertising data is kept for limited periods for reporting and fraud prevention.</p>
+    <h2>Your rights</h2>
+    <p>Depending on where you live, including under the EU GDPR and India's Digital Personal Data Protection Act, 2023, you may have the right to access, correct, delete or port your data, to withdraw consent, and to object to or restrict processing. Email us to use these rights. You may also complain to your data protection authority.</p>
+    <h2>Changes</h2>
+    <p>We will post any changes on this page with a new date.</p>
+    <p class="muted">Last updated: [date of legal approval]</p>
+  </section>
+</Text>

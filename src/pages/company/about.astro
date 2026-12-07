@@ -1,0 +1,52 @@
+---
+import Text from '../../layouts/Text.astro';
+import CTA from '../../components/CTA.astro';
+import { offices } from '../../data/site';
+const history = [
+  ['2013', 'Starts in New Delhi as an email marketing company.'],
+  ['2015', 'Becomes a mobile-focused ad network.'],
+  ['2017', 'Moves to data-driven performance marketing.'],
+  ['2018', 'Opens offices in Beijing and Jakarta.'],
+  ['2019', 'Launches Radian, our own DSP, for media buying and retargeting.'],
+  ['2022', 'Teams across eight locations worldwide.'],
+];
+const values = [
+  { h: 'Innovation', p: 'We keep experimenting, because the market changes every quarter.' },
+  { h: 'Accountability', p: 'Each of us owns our numbers and our promises to clients.' },
+  { h: 'Relationships', p: 'We grow when our partners grow. Many of them have been with us for years.' },
+  { h: 'Speed', p: 'We test fast, learn from what fails, and move on.' },
+];
+---
+<Text title="About 3dot14" description="3dot14 builds Radian, a machine-learning DSP for app marketers in India, Southeast Asia, the Middle East and Latin America. Founded in New Delhi in 2013." h1="We help apps grow in the world's fastest-growing markets" lede="3dot14 started in New Delhi in 2013. Today our teams in eight locations run Radian, our own DSP, for app marketers who want users who pay back." crumbs={[{ label: 'Company' }, { label: 'About' }]}>
+  <section class="wrap timeline-wrap">
+    <h2 class="h">From email to machine learning</h2>
+    <ol class="timeline">{history.map(([y, t]) => <li><b>{y}</b><p>{t}</p></li>)}</ol>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head"><h2>What we value</h2></div>
+      <div class="grid g4">{values.map(v => <div class="card"><h3>{v.h}</h3><p>{v.p}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><h2>Where we work</h2><p class="lede">3dot14 is part of the Collegedunia group, with Indian and US entities.</p></div>
+      <ul class="offices">{offices.map(o => <li><b>{o.city}</b><span>{o.country}</span></li>)}</ul>
+      <p style="margin-top:24px"><a href="/company/contact">Office addresses and contacts</a></p>
+    </div>
+  </section>
+  <CTA title="Work with us" />
+</Text>
+<style>
+  .h { font-size: var(--t-2xl); margin-bottom: var(--s-5); }
+  .timeline-wrap { padding-bottom: var(--s-8); }
+  .timeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border-top: 3px solid var(--ink); }
+  @media (max-width: 900px) { .timeline { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 3px solid var(--ink); } }
+  .timeline li { padding: var(--s-4) var(--s-4) 0 0; position: relative; }
+  @media (max-width: 900px) { .timeline li { padding: 0 0 var(--s-4) var(--s-5); } }
+  .timeline b { font-size: var(--t-2xl); font-weight: 500; color: var(--orange-ink); font-variant-numeric: lining-nums; }
+  .timeline p { color: var(--ink-2); }
+  .offices { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--s-4); }
+  .offices li { display: grid; border-top: 1px solid var(--line); padding-top: var(--s-3); }
+  .offices b { font-size: var(--t-lg); font-weight: 600; } .offices span { color: var(--ink-3); font-size: var(--t-sm); }
+</style>

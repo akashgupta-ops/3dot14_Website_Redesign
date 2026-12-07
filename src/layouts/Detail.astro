@@ -1,0 +1,169 @@
+---
+// Template for solution, industry, region and platform pages. Content lives in
+// src/data/pages.ts so marketing can edit copy without touching layout.
+import Base from './Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import CTA from '../components/CTA.astro';
+import Proof from '../components/Proof.astro';
+import PeopleImage from '../components/PeopleImage.astro';
+import Globe from '../components/demos/Globe.astro';
+import FraudFilter from '../components/demos/FraudFilter.astro';
+import RoasEngine from '../components/demos/RoasEngine.astro';
+import { cases } from '../data/cases';
+import type { Page } from '../data/pages';
+import { hasPeopleMedia } from '../lib/media';
+
+const { page } = Astro.props as { page: Page };
+const showPeople = hasPeopleMedia(page.people);
+const hasVisual = !!page.demo && page.demo !== 'roas' || showPeople || !!page.points;
+const related = (page.cases || []).map(s => cases.find(c => c.slug === s)).filter(Boolean) as typeof cases;
+const faqSchema = page.faq?.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
+const crumbSchema = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site!.href }, ...page.crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 2, name: c.label, item: c.href ? new URL(c.href, Astro.site).href : undefined }))] }];
+---
+<Base title={page.title} description={page.description} schema={[...faqSchema, ...crumbSchema]}>
+  <section class="section hero">
+    <div class="wrap">
+      <Crumbs items={page.crumbs} />
+      <div class:list={[hasVisual ? 'split' : 'solo']}>
+        <div class="copy">
+          <p class="kicker">{page.kicker}</p>
+          <h1>{page.h1}</h1>
+          <p class="lede">{page.lede}</p>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" data-lead data-goal={page.goal}>{page.cta || 'Talk to growth'}</button>
+            {page.secondary && <a class="btn btn-ghost" href={page.secondary.href}>{page.secondary.label}</a>}
+          </div>
+        </div>
+        {hasVisual && <div class="pic">
+          {page.demo === 'globe' && <Globe />}
+          {page.demo === 'fraud' && <FraudFilter />}
+          {showPeople && <PeopleImage name={page.people!} alt={page.peopleAlt || ''} eager />}
+          {!showPeople && page.demo !== 'fraud' && page.demo !== 'globe' && page.points && (
+            <ul class="hero-points">
+              {page.points.map(p => <li><b class="num">{p.value}</b><span>{p.label}</span></li>)}
+            </ul>
+          )}
+        </div>}
+      </div>
+    </div>
+  </section>
+
+  {page.problem && (
+    <section class="section tight alt">
+      <div class="wrap split problem">
+        <h2>{page.problem.h}</h2>
+        <p class="lede">{page.problem.p}</p>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><h2>{page.featuresTitle || 'What you get'}</h2></div>
+      <div class:list={['grid', page.features.length % 3 === 0 ? 'g3' : 'g2']}>
+        {page.features.map(f => (
+          <article class="card">
+            <h3>{f.h}</h3>
+            <p>{f.p}</p>
+            {f.href && <a class="more" href={f.href}>{f.link || 'Learn more'}</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {page.demo === 'roas' && (
+    <section class="section alt">
+      <div class="wrap">
+        <div class="head"><h2>How Radian moves your numbers</h2><p class="lede">Three stages, each judged on a different metric. You see which stage your campaign is in on the dashboard.</p></div>
+        <RoasEngine />
+      </div>
+    </section>
+  )}
+
+  {page.steps && (
+    <section class:list={['section', page.demo === 'roas' ? '' : 'alt']}>
+      <div class="wrap">
+        <div class="head"><h2>{page.stepsTitle || 'How it works'}</h2></div>
+        <ol class="steps">{page.steps.map(s => <li><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
+      </div>
+    </section>
+  )}
+
+  {page.table && (
+    <section class="section">
+      <div class="wrap">
+        <div class="head"><h2>{page.table.title}</h2>{page.table.note && <p class="muted">{page.table.note}</p>}</div>
+        <div class="table-wrap"><table>
+          <thead><tr>{page.table.head.map(h => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{page.table.rows.map(r => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>)}</tr>)}</tbody>
+        </table></div>
+      </div>
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section class="section tight">
+      <div class="wrap">
+        <div class="head"><h2>Results from campaigns like this</h2></div>
+        <div class="grid g3">
+          {related.map(c => (
+            <article class="card case">
+              <p class="kicker">{c.client} · {c.market}</p>
+              <p class="metric num">{c.metric}</p>
+              <p>{c.headline}</p>
+              {c.page ? <a class="more" href={`/case-studies/${c.slug}`}>Read the story</a> : <button class="linkbtn" type="button" data-lead data-message={`Please send me the ${c.client} case study.`}>Ask for the full story</button>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Proof index={page.quote ?? 0} />
+
+  {page.faq && (
+    <section class="section alt">
+      <div class="wrap faq">
+        <div class="head"><h2>Questions we hear</h2></div>
+        <div>{page.faq.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      </div>
+    </section>
+  )}
+
+  {page.related && (
+    <section class="section tight">
+      <div class="wrap">
+        <p class="kicker">Keep exploring</p>
+        <ul class="rel">{page.related.map(r => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <CTA title={page.ctaTitle} goal={page.goal} />
+</Base>
+
+<style>
+  .hero { padding-top: clamp(24px, 4vw, 48px); }
+  .copy { display: grid; gap: var(--s-5); }
+  .solo .copy { max-width: 860px; }
+  .pic { display: grid; gap: var(--s-4); }
+  .hero-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .hero-points li { display: grid; grid-template-columns: minmax(120px, auto) 1fr; gap: var(--s-4); align-items: baseline; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .hero-points b { font-size: var(--t-2xl); line-height: 1; }
+  .hero-points span { color: var(--ink-2); }
+  .problem { align-items: start; }
+  .problem h2 { font-size: var(--t-2xl); }
+  .case .metric { font-size: var(--t-2xl); font-weight: 700; color: var(--ink); line-height: 1; }
+  .linkbtn { justify-self: start; background: none; border: 0; padding: 0; font: 650 var(--t-md) var(--font); color: var(--blue); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--s-6); }
+  @media (max-width: 860px) { .faq { grid-template-columns: minmax(0, 1fr); } }
+  details { border-bottom: 1px solid var(--line-2); }
+  summary { cursor: pointer; padding: var(--s-4) 0; font-weight: 650; font-size: var(--t-lg); list-style: none; display: flex; justify-content: space-between; gap: var(--s-4); }
+  summary::after { content: '+'; color: var(--ink-3); }
+  details[open] summary::after { content: '–'; }
+  details p { padding-bottom: var(--s-4); color: var(--ink-2); max-width: 68ch; }
+  .rel { list-style: none; padding: 0; margin: var(--s-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .rel a { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 16px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: var(--t-sm); }
+  .rel a:hover { border-color: var(--ink); }
+</style>

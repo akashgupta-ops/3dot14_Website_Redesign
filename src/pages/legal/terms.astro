@@ -1,0 +1,23 @@
+---
+import Text from '../../layouts/Text.astro';
+import DraftNotice from '../../components/DraftNotice.astro';
+import { company } from '../../data/site';
+---
+<Text title="Terms of service" description="Terms for using the 3dot14 website." h1="Terms of service" lede="The terms that apply when you use this website." crumbs={[{ label: 'Legal' }, { label: 'Terms of service' }]} noindex>
+  <section class="wrap prose">
+    <DraftNotice />
+    <h2>Using this website</h2>
+    <p>This website gives information about 3dot14 and its services. You may use it for lawful purposes. Don't try to disrupt it, gain unauthorised access, or copy its content for commercial use without permission.</p>
+    <h2>Our services</h2>
+    <p>Advertising services are provided under a separate written agreement or insertion order. Those terms, not these, govern campaigns.</p>
+    <h2>Content and trademarks</h2>
+    <p>Text, design, code and the 3dot14 and Radian names belong to 3dot14 or its licensors. Other company names and marks belong to their owners and are used only to identify them.</p>
+    <h2>Examples and illustrations</h2>
+    <p>Interactive demos and charts marked as illustrations show how our products work. They are not forecasts or guarantees of results.</p>
+    <h2>Liability</h2>
+    <p>The website is provided as is. To the extent the law allows, 3dot14 is not liable for losses arising from its use.</p>
+    <h2>Contact</h2>
+    <p><a href={`mailto:${company.email.general}`}>{company.email.general}</a></p>
+    <p class="muted">Last updated: [date of legal approval]</p>
+  </section>
+</Text>

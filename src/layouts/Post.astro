@@ -1,0 +1,13 @@
+---
+import Text from './Text.astro';
+import CTA from '../components/CTA.astro';
+const { frontmatter } = Astro.props;
+const date = new Date(frontmatter.date + 'T00:00:00');
+const nice = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const schema = [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: frontmatter.title, datePublished: frontmatter.date, author: { '@type': 'Organization', name: '3dot14' }, description: frontmatter.description }];
+---
+<Text title={frontmatter.title} description={frontmatter.description} h1={frontmatter.title} lede={frontmatter.description} crumbs={[{ label: 'Blog', href: '/resources/blog' }, { label: frontmatter.short || 'Article' }]} schema={schema}>
+  <p slot="intro" class="muted small">{nice} · {frontmatter.minutes} min read · {frontmatter.category}</p>
+  <article class="wrap prose"><slot /></article>
+  <CTA />
+</Text>

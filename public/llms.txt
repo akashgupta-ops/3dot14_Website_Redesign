@@ -1,0 +1,21 @@
+# 3dot14
+
+> 3dot14 builds Radian, a machine-learning demand-side platform (DSP) for mobile app marketers in India, Southeast Asia, the Middle East and North Africa, and Latin America. Radian predicts the value of each ad impression and bids for users likely to reach the advertiser's revenue event (first purchase, deposit, ride), not just installs. Founded in New Delhi in 2013; Radian launched in 2019.
+
+## Solutions
+- [User acquisition](https://3dot14.co/solutions/user-acquisition): event- and ROAS-optimised app install campaigns
+- [Retargeting](https://3dot14.co/solutions/retargeting): re-engagement of lapsed users with dynamic creative
+- [Performance CTV](https://3dot14.co/solutions/ctv): connected-TV ads attributed to installs via household matching
+- [Branding](https://3dot14.co/solutions/branding): brand-safe reach in premium apps
+- [Self-serve DSP](https://3dot14.co/solutions/self-serve-dsp): run Radian directly, no monthly minimum
+- [For publishers](https://3dot14.co/programmatic/publishers): OpenRTB, header bidding and direct deals
+
+## Platform
+- [How Radian works](https://3dot14.co/platform): learn → optimise → scale
+- [Integrations](https://3dot14.co/platform/integrations): 40+ exchanges; MMPs AppsFlyer, Adjust, Branch, Kochava, Singular
+- [Fraud prevention](https://3dot14.co/platform/fraud-prevention): pre-bid filtering
+
+## Company
+- [About](https://3dot14.co/company/about)
+- [Case studies](https://3dot14.co/case-studies)
+- [Contact](https://3dot14.co/company/contact)

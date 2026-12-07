@@ -1,0 +1,10 @@
+---
+import Text from '../../layouts/Text.astro';
+import { company } from '../../data/site';
+---
+<Text title="Investors" description="Investor information for 3dot14, part of the Collegedunia group." h1="Investor relations" lede="3dot14 is part of the Collegedunia group, with entities in India and the United States." crumbs={[{ label: 'Company' }, { label: 'Investors' }]}>
+  <section class="wrap prose">
+    <p>For investor enquiries, financial information or partnership opportunities, contact our team at <a href={`mailto:${company.email.general}`}>{company.email.general}</a> with "Investor enquiry" in the subject line.</p>
+    <p><a href="/company/about">About 3dot14</a></p>
+  </section>
+</Text>

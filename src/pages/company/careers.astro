@@ -1,0 +1,27 @@
+---
+import Text from '../../layouts/Text.astro';
+import { company, offices } from '../../data/site';
+// Benefits copied from the live site; HR must confirm they apply in every country.
+const benefits = ['Health insurance for you and your family', 'Annual learning and development budget', 'Paid parental leave', 'Flexible time off', 'Meals and snacks in our offices'];
+const teams = [
+  { h: 'Growth and account management', p: 'Run campaigns for app marketers and own their results.' },
+  { h: 'Data science and engineering', p: 'Build Radian\'s bidding, models and data pipelines.' },
+  { h: 'Creative studio', p: 'Design and test ads in many formats and languages.' },
+  { h: 'Sales and partnerships', p: 'Bring new advertisers and supply partners to 3dot14.' },
+];
+---
+<Text title="Careers at 3dot14" description="Join 3dot14 and build Radian, a machine-learning DSP used by app marketers across Asia, the Middle East and Latin America." h1="Build the DSP that high-growth markets run on" lede="We are a global team that likes hard problems: predicting value in under 100 milliseconds, in eight markets, in many languages." crumbs={[{ label: 'Company' }, { label: 'Careers' }]}>
+  <div slot="intro" class="actions">
+    <a class="btn btn-primary" href={company.social.linkedin + '/jobs'} rel="noopener">See open roles on LinkedIn</a>
+    <a class="btn btn-ghost" href={`mailto:${company.email.hiring}`}>Email your CV</a>
+  </div>
+  <section class="section alt"><div class="wrap">
+    <div class="head"><h2>Teams</h2></div>
+    <div class="grid g2">{teams.map(t => <div class="card"><h3>{t.h}</h3><p>{t.p}</p></div>)}</div>
+  </div></section>
+  <section class="section"><div class="wrap split">
+    <div><h2 class="h">What we offer</h2><ul class="ticks">{benefits.map(b => <li>{b}</li>)}</ul><p class="note" style="margin-top:16px">Benefits vary by country. Your offer letter has the details.</p></div>
+    <div><h2 class="h">Where you could work</h2><p class="lede">{offices.map(o => o.city).join(', ')}.</p></div>
+  </div></section>
+</Text>
+<style>.h { font-size: var(--t-2xl); margin-bottom: var(--s-4); }</style>

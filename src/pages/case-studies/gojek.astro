@@ -1,0 +1,111 @@
+---
+import Text from '../../layouts/Text.astro';
+import CTA from '../../components/CTA.astro';
+import PeopleImage from '../../components/PeopleImage.astro';
+import { hasPeopleMedia } from '../../lib/media';
+const showJ = hasPeopleMedia('jakarta');
+// All Gojek figures need written approval before launch (docs/claims-register.md).
+const facts = [['Client', 'Gojek'], ['Category', 'Mobility and delivery'], ['Market', 'Indonesia'], ['Objective', 'User acquisition'], ['Partner since', 'Q2 2021']];
+const results = [{ v: '1,500+', l: 'first rides a day from newly acquired users' }, { v: '7%+', l: 'lift in total monthly Southeast Asia Android revenue' }, { v: 'Top channel', l: 'one of Gojek\'s best-performing acquisition sources' }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'Gojek gets 1,500+ first rides a day by optimising for rides, not installs', author: { '@type': 'Organization', name: '3dot14' }, about: 'Gojek user acquisition case study' }];
+---
+<Text title="Gojek case study: 1,500+ first rides a day" description="How Radian helped Gojek get 1,500+ first rides a day from new users in Indonesia by optimising for rides instead of installs." h1="Gojek gets 1,500+ first rides a day by optimising for rides, not installs" lede="How Radian found high-intent new riders in Indonesia, scaled them profitably and became one of Gojek's top-performing acquisition channels." crumbs={[{ label: 'Case studies', href: '/case-studies' }, { label: 'Gojek' }]} kicker="Case study · Indonesia" schema={schema}>
+  <section class="wrap">
+    <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <div class="results">{results.map(r => <div><b>{r.v}</b><span>{r.l}</span></div>)}</div>
+  </section>
+
+  <section class:list={['wrap', 'story', { solo: !showJ }]}>
+    <article class="prose">
+      <h2>A super-app that already had scale</h2>
+      <p>Gojek is one of Southeast Asia's leading on-demand platforms and a pioneer of the multi-service model: transport, food delivery, logistics and payments in one app. With more than 100 million installs, growth no longer came from more downloads. It came from new users who actually book.</p>
+      <h2>The challenge: scale first rides, profitably</h2>
+      <p>Gojek needed an acquisition partner that could do three things at once:</p>
+      <ul>
+        <li><b>Reach in Southeast Asia</b>, with real expertise across the region's supply.</li>
+        <li><b>Optimise down the funnel</b>, bidding for a new customer's first ride rather than the install.</li>
+        <li><b>Scale on ROAS</b>, growing spend only where it stayed profitable.</li>
+      </ul>
+      <h2>The solution: find the riders, then bid for the ride</h2>
+      <ol>
+        <li><b>New channels.</b> 3dot14 opened advertising channels Gojek wasn't using yet, so spend could reach high-intent users outside its existing mix.</li>
+        <li><b>Device-level signals.</b> Targeting used engagement signals at device level across new and existing users, so each impression went where a booking was most likely.</li>
+        <li><b>Bidding on the first ride.</b> Radian optimised for the down-funnel event, lifting installs, engagement and conversion together.</li>
+      </ol>
+    </article>
+    {showJ && <aside><PeopleImage name="jakarta" alt="A rider in Jakarta checking a ride-hailing app" /></aside>}
+  </section>
+
+  <section class="section alt">
+    <div class="wrap split">
+      <div class="head" style="margin-bottom:0">
+        <h2>Why it worked: installs are cheap, riders pay back</h2>
+        <p class="lede">An install-optimised campaign buys whoever downloads. A ride-optimised campaign pays more for users who go on to book and less for those who don't. Switch the goal to see where the same budget ends up.</p>
+      </div>
+      <figure class="funnel" data-funnel>
+        <div class="seg" role="group" aria-label="Optimise for">
+          <button type="button" aria-pressed="true" data-g="0">Optimise for installs</button>
+          <button type="button" aria-pressed="false" data-g="1">Optimise for first rides</button>
+        </div>
+        <div class="bars">
+          <div class="row"><span>Installs</span><i data-b="0"></i><b data-n="0"></b></div>
+          <div class="row"><span>Registrations</span><i data-b="1"></i><b data-n="1"></b></div>
+          <div class="row"><span>First rides</span><i data-b="2" class="hot"></i><b data-n="2"></b></div>
+        </div>
+        <p class="cpr">Cost per first ride: <b data-cpr></b></p>
+        <figcaption class="note">Illustrative funnel with the same budget, not Gojek data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>The results: a top-performing channel since Q2 2021</h2>
+      <p>Since the partnership started in Q2 2021, 3dot14 has broadened Gojek's acquisition mix and become one of its top-performing channels, lifting total monthly Southeast Asia revenue on Android by more than 7%. Optimising for first rides, not installs, let Gojek find profitable scale at every price point.</p>
+      <p><a href="/industries/mobility-delivery">More on ride-hailing and delivery growth</a></p>
+    </div>
+  </section>
+  <CTA title="Optimise for the event that pays" />
+</Text>
+
+<style>
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s-4); margin: 0 0 var(--s-6); padding: var(--s-4) 0; border-block: 1px solid var(--line); }
+  .facts dt { font-size: var(--t-xs); color: var(--ink-3); } .facts dd { margin: 2px 0 0; font-weight: 600; }
+  .results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin-bottom: var(--s-8); }
+  @media (max-width: 760px) { .results { grid-template-columns: minmax(0, 1fr); } }
+  .results b { display: block; font-size: var(--t-3xl); font-weight: 500; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  .results span { color: var(--ink-2); }
+  .story { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s-7); align-items: start; padding-bottom: var(--s-8); }
+  @media (max-width: 900px) { .story { grid-template-columns: minmax(0, 1fr); } }
+  .story.solo { grid-template-columns: minmax(0, 1fr); }
+  .story aside { position: sticky; top: 96px; }
+  .prose h2:first-child { margin-top: 0; }
+  .funnel { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-5); display: grid; gap: var(--s-4); }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font: 600 var(--t-sm) var(--font); cursor: pointer; }
+  .seg button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .bars { display: grid; gap: var(--s-3); }
+  .row { display: grid; grid-template-columns: 110px 1fr 70px; gap: 12px; align-items: center; font-size: var(--t-sm); }
+  .row i { height: 14px; border-radius: 7px; background: var(--blue); transition: width 500ms var(--ease); width: 10%; }
+  .row i.hot { background: var(--orange); }
+  .row b { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+  .cpr b { font-size: var(--t-xl); }
+</style>
+<script>
+  const D = [
+    { n: [10000, 2600, 310], cpr: '$32.26' },
+    { n: [6200, 2400, 720], cpr: '$13.89' },
+  ];
+  document.querySelectorAll<HTMLElement>('[data-funnel]').forEach(f => {
+    const set = (g: number) => {
+      f.querySelectorAll<HTMLButtonElement>('[data-g]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.g) === g)));
+      D[g].n.forEach((v, i) => {
+        (f.querySelector(`[data-b="${i}"]`) as HTMLElement).style.width = `${(v / 10000) * 100}%`;
+        f.querySelector(`[data-n="${i}"]`)!.textContent = v.toLocaleString('en-US');
+      });
+      f.querySelector('[data-cpr]')!.textContent = D[g].cpr;
+    };
+    f.querySelectorAll<HTMLButtonElement>('[data-g]').forEach(b => b.addEventListener('click', () => set(Number(b.dataset.g))));
+    set(0);
+  });
+</script>

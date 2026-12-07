@@ -1,0 +1,20 @@
+---
+import Text from '../../layouts/Text.astro';
+import DraftNotice from '../../components/DraftNotice.astro';
+---
+<Text title="Cookie policy" description="Which cookies the 3dot14 website uses and how to change your choice." h1="Cookie policy" lede="Which cookies this website uses, and how to change your choice at any time." crumbs={[{ label: 'Legal' }, { label: 'Cookie policy' }]} noindex>
+  <section class="wrap prose">
+    <DraftNotice />
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Type</th><th scope="col">What it does</th><th scope="col">When it is set</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Essential</th><td>Remembers your cookie choice and theme, and keeps forms working.</td><td>Always</td></tr>
+        <tr><th scope="row">Analytics</th><td>Counts visits and shows which pages are useful (Google Analytics via Google Tag Manager).</td><td>Only if you accept</td></tr>
+        <tr><th scope="row">Advertising</th><td>Measures our own ads on LinkedIn and Google.</td><td>Only if you accept</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Changing your choice</h2>
+    <p>Use the "Cookie settings" link in the footer at any time. You can also block or delete cookies in your browser settings.</p>
+    <p class="muted">Last updated: [date of legal approval]</p>
+  </section>
+</Text>
