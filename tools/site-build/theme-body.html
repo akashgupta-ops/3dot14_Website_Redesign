@@ -1,0 +1,22 @@
+<!-- glass-orbit aura: start -->
+<script id="go-aura">
+(() => {
+  const aura = document.createElement('div'); aura.className = 'go-aura'; aura.setAttribute('aria-hidden','true');
+  aura.innerHTML = '<i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><div class="grain"></div>';
+  document.body.prepend(aura);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tx=0,ty=0,cx=0,cy=0,mx=innerWidth*.7,my=innerHeight*.35,fx=mx,fy=my,running=false;
+  addEventListener('pointermove', e => {
+    if (RM || e.pointerType !== 'mouse') return;
+    tx = e.clientX/innerWidth*2-1; ty = e.clientY/innerHeight*2-1; mx = e.clientX; my = e.clientY;
+    aura.classList.add('live'); if (!running){ running = true; requestAnimationFrame(step); }
+  }, {passive:true});
+  document.addEventListener('mouseleave', () => aura.classList.remove('live'));
+  function step(){
+    cx += (tx-cx)*.05; cy += (ty-cy)*.05; fx += (mx-fx)*.09; fy += (my-fy)*.09;
+    const s = aura.style; s.setProperty('--nx', cx.toFixed(4)); s.setProperty('--ny', cy.toFixed(4)); s.setProperty('--cx', fx.toFixed(1)+'px'); s.setProperty('--cy', fy.toFixed(1)+'px');
+    if (Math.abs(tx-cx)+Math.abs(ty-cy) > .002 || Math.abs(mx-fx)+Math.abs(my-fy) > .5) requestAnimationFrame(step); else running = false;
+  }
+})();
+</script>
+<!-- glass-orbit aura: end -->

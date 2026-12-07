@@ -1,0 +1,77 @@
+<!-- glass-orbit theme: start (shared across all 5 pages; edit in one place and re-inject) -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style id="go-theme">
+/* Glass Orbit theme, chosen combination: B6 · S6 · C5 · M8 · N2 · A6 · AC2
+   B6 press-offset buttons (Uiverse andrew-demchenk0/afraid-squid-51) · S6 hairline switch
+   C5 editorial cards · M8 chamfer frames · N2 outline + ports canvas nodes · A6 grain-glass aura, blue only */
+html{background:#F4F8FE}
+body{background:transparent!important}
+
+/* ---- aura (A6 grain glass, AC2 blue only); mouse sets --nx/--ny/--cx/--cy ---- */
+.go-aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--nx:0;--ny:0;--cx:70vw;--cy:35vh}
+.go-aura i{position:absolute;border-radius:50%}
+.go-aura .b1{width:110vmax;height:80vmax;left:38%;top:-38vmax;translate:calc(var(--nx)*80px) calc(var(--ny)*60px);background:radial-gradient(closest-side,rgba(22,122,255,.38),rgba(22,122,255,.12) 55%,transparent)}
+.go-aura .b2{width:90vmax;height:70vmax;left:-42vmax;top:12vh;translate:calc(var(--nx)*-70px) calc(var(--ny)*-50px);background:radial-gradient(closest-side,rgba(70,165,255,.24),rgba(70,165,255,.08) 55%,transparent)}
+.go-aura .b3{width:95vmax;height:75vmax;right:-40vmax;bottom:-45vmax;translate:calc(var(--nx)*40px) calc(var(--ny)*-50px);background:radial-gradient(closest-side,rgba(22,122,255,.20),transparent)}
+.go-aura .b4{width:44vmax;height:44vmax;left:0;top:0;opacity:0;transition:opacity .6s;translate:calc(var(--cx) - 22vmax) calc(var(--cy) - 22vmax);background:radial-gradient(closest-side,rgba(22,122,255,.20),rgba(90,120,255,.08) 55%,transparent)}
+.go-aura.live .b4{opacity:1}
+.go-aura .grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.07 0 0 0 0 0.13 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){.go-aura .b4{display:none}}
+
+/* ---- glass base ---- */
+.card,.acard,.sig,.wst{background:rgba(255,255,255,.64);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-color:rgba(255,255,255,.95);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 22px 50px -30px rgba(29,95,209,.4)}
+.sig,.wst{border-radius:18px}
+.sig.on{border-color:var(--text);box-shadow:0 0 0 1px var(--text),0 22px 50px -30px rgba(29,95,209,.4)}
+.wst.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange),0 22px 50px -30px rgba(242,107,29,.5)}
+.segr{background:rgba(255,255,255,.55);border:1px solid #fff}
+.ctop,.cfoot,.meters,.wsteps{border-color:rgba(11,18,32,.06)}
+
+/* ---- B6 buttons: press offset ---- */
+.btn{border-radius:8px;transition:transform .12s,box-shadow .12s,background .2s,color .2s}
+.btn-o{border:1.5px solid var(--text);box-shadow:4px 4px 0 var(--text)}
+.btn-g{border:1.5px solid var(--text);background:rgba(255,255,255,.8);color:var(--text);box-shadow:4px 4px 0 var(--text)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--text)}
+.btn-g:hover{color:var(--text);border-color:var(--text)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--text)}
+.btn:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+
+/* ---- S6 switch: hairline ---- */
+.sw{background:transparent;width:44px;box-shadow:none}
+.sw::before{content:"";position:absolute;left:4px;right:4px;top:13px;height:2px;border-radius:2px;background:var(--line2);transition:background .25s}
+.sw i{width:20px;height:20px;top:4px;left:2px;background:#fff;border:2px solid var(--text);box-shadow:none}
+.sw.on{background:transparent}
+.sw.on::before{background:var(--orange)}
+.sw.on i{transform:translateX(20px);background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 5px rgba(242,107,29,.16)}
+
+/* ---- C5 cards: editorial (rule + outline number, no box) ---- */
+.acard{position:relative;background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-top:1px solid rgba(11,18,32,.18);border-radius:0;box-shadow:none!important;padding:22px 0 30px}
+.acard:hover{transform:none;border-top-color:var(--orange)}
+.acard .n{font:300 44px/1 var(--display);color:transparent;-webkit-text-stroke:1px #9FB0CC;transition:-webkit-text-stroke-color .3s}
+.acard:hover .n{-webkit-text-stroke-color:var(--orange)}
+.acard .ic{position:absolute;right:0;top:24px;width:auto;height:auto;background:none;color:var(--dim)}
+.acard:hover .ic{background:none;color:var(--orange)}
+
+/* ---- M8 widget frame: chamfer with a 1px blue→orange edge ---- */
+.card{--k:22px;position:relative;border:0;border-radius:0;box-shadow:none;padding:1px;background:linear-gradient(135deg,rgba(59,140,242,.7),rgba(207,216,232,.9) 35%,rgba(207,216,232,.9) 65%,rgba(242,107,29,.7));
+ clip-path:polygon(var(--k) 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%,0 var(--k))}
+.card::before{content:"";position:absolute;inset:1px;background:rgba(255,255,255,.93);clip-path:polygon(calc(var(--k) - .5px) 0,100% 0,100% calc(100% - var(--k) + .5px),calc(100% - var(--k) + .5px) 100%,0 100%,0 calc(var(--k) - .5px))}
+.card>*{position:relative;z-index:1}
+.card>.ctop{padding-left:28px}
+.segr{border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.segr button{border-radius:0}
+.card .cv canvas{position:absolute}
+</style>
+<script id="go-nodes">
+/* N2 canvas nodes: white fill, ink outline, orange "ports" on both sides when selected.
+   Page scripts call these instead of drawing dark pills; links, particles and logic are unchanged. */
+window.GO = {
+  ports(c,x,y,w,h){ c.fillStyle='#F26B1D'; c.strokeStyle='#fff'; c.lineWidth=2; [x,x+w].forEach(px=>{ c.beginPath(); c.arc(px,y+h/2,4,0,6.283); c.fill(); c.stroke(); }); },
+  // node: returns the text colour to use
+  node(c,x,y,w,h,on,hov,r){ c.save(); c.beginPath(); c.fillStyle='#fff'; c.strokeStyle=(on||hov)?'#0B1220':'#D5DDEA'; c.lineWidth=on?1.6:1; c.roundRect(x,y,w,h,r==null?8:Math.min(r,8)); c.fill(); c.stroke(); if(on) GO.ports(c,x,y,w,h); c.restore(); return on?'#0B1220':'#667391'; },
+  // outcome / highlighted node
+  out(c,x,y,w,h,r){ c.save(); c.beginPath(); c.fillStyle='#fff'; c.strokeStyle='#F26B1D'; c.lineWidth=2; c.roundRect(x,y,w,h,r==null?10:Math.min(r,10)); c.fill(); c.stroke(); c.restore(); return '#B4470C'; },
+  // step node (active = orange outline with ports, idle = ink outline)
+  step(c,x,y,w,h,on){ c.save(); c.beginPath(); c.fillStyle='#fff'; c.strokeStyle=on?'#F26B1D':'#0B1220'; c.lineWidth=on?1.8:1.2; c.roundRect(x,y,w,h,8); c.fill(); c.stroke(); if(on) GO.ports(c,x,y,w,h); c.restore(); return on?'#B4470C':'#0B1220'; }
+};
+</script>
+<!-- glass-orbit theme: end -->
