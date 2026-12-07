@@ -677,15 +677,18 @@ html{background:#F4F8FE}
 body{background:transparent!important}
 
 /* ---- aura (A6 grain glass, AC2 blue only); mouse sets --nx/--ny/--cx/--cy ---- */
-.go-aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--nx:0;--ny:0;--cx:70vw;--cy:35vh}
-.go-aura i{position:absolute;border-radius:50%}
-.go-aura .b1{width:110vmax;height:80vmax;left:38%;top:-38vmax;translate:calc(var(--nx)*80px) calc(var(--ny)*60px);background:radial-gradient(closest-side,rgba(22,122,255,.38),rgba(22,122,255,.12) 55%,transparent)}
-.go-aura .b2{width:90vmax;height:70vmax;left:-42vmax;top:12vh;translate:calc(var(--nx)*-70px) calc(var(--ny)*-50px);background:radial-gradient(closest-side,rgba(70,165,255,.24),rgba(70,165,255,.08) 55%,transparent)}
-.go-aura .b3{width:95vmax;height:75vmax;right:-40vmax;bottom:-45vmax;translate:calc(var(--nx)*40px) calc(var(--ny)*-50px);background:radial-gradient(closest-side,rgba(22,122,255,.20),transparent)}
-.go-aura .b4{width:44vmax;height:44vmax;left:0;top:0;opacity:0;transition:opacity .6s;translate:calc(var(--cx) - 22vmax) calc(var(--cy) - 22vmax);background:radial-gradient(closest-side,rgba(22,122,255,.20),rgba(90,120,255,.08) 55%,transparent)}
-.go-aura.live .b4{opacity:1}
+/* All colour is painted in ONE full-screen layer (no separate moving blobs): separate layers drew
+   faint ring seams under the grain in Chrome. Mouse moves the gradient centres via --nx/--ny/--cx/--cy. */
+@property --live{syntax:'<number>';inherits:true;initial-value:0}
+.go-aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--nx:0;--ny:0;--cx:70vw;--cy:35vh;--live:0;transition:--live .6s;
+ background:
+  radial-gradient(22vmax circle at var(--cx) var(--cy),rgba(22,122,255,calc(.20*var(--live))),rgba(90,120,255,calc(.08*var(--live))) 55%,transparent),
+  radial-gradient(55vmax 40vmax at calc(38% + 55vmax + var(--nx)*80px) calc(2vmax + var(--ny)*60px),rgba(22,122,255,.38),rgba(22,122,255,.12) 55%,transparent),
+  radial-gradient(45vmax 35vmax at calc(3vmax + var(--nx)*-70px) calc(12vh + 35vmax + var(--ny)*-50px),rgba(70,165,255,.24),rgba(70,165,255,.08) 55%,transparent),
+  radial-gradient(47.5vmax 37.5vmax at calc(100% - 7.5vmax + var(--nx)*40px) calc(100% + 7.5vmax + var(--ny)*-50px),rgba(22,122,255,.20),transparent)}
+.go-aura.live{--live:1}
 .go-aura .grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.07 0 0 0 0 0.13 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media (prefers-reduced-motion:reduce){.go-aura .b4{display:none}}
+@media (prefers-reduced-motion:reduce){.go-aura.live{--live:0}}
 
 /* ---- glass base ---- */
 .card,.acard,.sig,.wst{background:rgba(255,255,255,.64);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-color:rgba(255,255,255,.95);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 22px 50px -30px rgba(29,95,209,.4)}
@@ -1099,7 +1102,7 @@ initFlow(document.querySelector(".gflow"), {"title": "Your acquisition path", "c
 <script id="go-aura">
 (() => {
   const aura = document.createElement('div'); aura.className = 'go-aura'; aura.setAttribute('aria-hidden','true');
-  aura.innerHTML = '<i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><div class="grain"></div>';
+  aura.innerHTML = '<div class="grain"></div>';
   document.body.prepend(aura);
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let tx=0,ty=0,cx=0,cy=0,mx=innerWidth*.7,my=innerHeight*.35,fx=mx,fy=my,running=false;

@@ -2,7 +2,7 @@
 <script id="go-aura">
 (() => {
   const aura = document.createElement('div'); aura.className = 'go-aura'; aura.setAttribute('aria-hidden','true');
-  aura.innerHTML = '<i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><div class="grain"></div>';
+  aura.innerHTML = '<div class="grain"></div>';
   document.body.prepend(aura);
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let tx=0,ty=0,cx=0,cy=0,mx=innerWidth*.7,my=innerHeight*.35,fx=mx,fy=my,running=false;
