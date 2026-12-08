@@ -683,6 +683,20 @@ window.GO = {
 /* segmented control (hero goal picker) = chamfer .segr look */
 .seg{background:rgba(255,255,255,.55);border:1px solid #fff;border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 .seg button{border-radius:0}
+
+/* M8 chamfer frame: hero globe widget (.viz) */
+.viz{--k:22px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(135deg,rgba(59,140,242,.7),rgba(207,216,232,.9) 35%,rgba(207,216,232,.9) 65%,rgba(242,107,29,.7));
+ clip-path:polygon(var(--k) 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%,0 var(--k))}
+.viz::before{content:"";position:absolute;inset:1px;background:linear-gradient(180deg,#fff,#F7FAFF);clip-path:polygon(calc(var(--k) - .5px) 0,100% 0,100% calc(100% - var(--k) + .5px),calc(100% - var(--k) + .5px) 100%,0 100%,0 calc(var(--k) - .5px))}
+.gwrap,.vctl{position:relative;z-index:1}
+.vtop{padding-left:30px}
+/* inset panels inside the globe widget: small chamfer, hairline edge */
+/* M8 chamfer: comparison table (.cmp, light) and bid-log terminal (.term, dark) */
+.cmp{--k:22px;position:relative;border:0;border-radius:0;background:linear-gradient(135deg,rgba(59,140,242,.7),rgba(207,216,232,.9) 35%,rgba(207,216,232,.9) 65%,rgba(242,107,29,.7));clip-path:polygon(var(--k) 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%,0 var(--k))}
+.cmp::before{content:"";position:absolute;inset:1px;background:#fff;clip-path:polygon(calc(var(--k) - .5px) 0,100% 0,100% calc(100% - var(--k) + .5px),calc(100% - var(--k) + .5px) 100%,0 100%,0 calc(var(--k) - .5px))}
+.cmp>*{position:relative;z-index:1}
+.term{--k:22px;border-radius:0;box-shadow:none;clip-path:polygon(var(--k) 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%,0 var(--k))}
+.mini,.livep{--kk:10px;border-radius:0;box-shadow:none;clip-path:polygon(var(--kk) 0,100% 0,100% calc(100% - var(--kk)),calc(100% - var(--kk)) 100%,0 100%,0 var(--kk))}
 </style>
 </head>
 <body>
